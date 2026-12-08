@@ -1,0 +1,51 @@
+# Three-group 18–60 mm zoom lens demonstrating multi-configuration and progressive specs
+title "Zoom 18-60 F/4-8"
+units mm
+aperture EPD 4.5
+field angle 0, 8.531, 11.921
+wave F, d*, C
+
+surf OBJ                     T=inf
+surf 1       R=25.6801       T=1.2      glass=SCHOTT:N-SF5    comment="G1"
+surf 2       R=18.714        T=3.2      glass=SCHOTT:N-BK7
+surf 3       R=60.5611       T=3                              comment="G1 -> G2 (zoom)"
+surf 4       R=-28.2611      T=1.0      glass=SCHOTT:N-BK7    comment="G2"
+surf 5       R=10.4174       T=2.0      glass=SCHOTT:N-SF5
+surf 6       R=19.0864       T=44.357                         comment="G2 -> stop (zoom)"
+surf 7 stop                  T=1.0
+surf 8       R=41.6204       T=3.0      glass=SCHOTT:N-BK7    comment="G3"
+surf 9       R=-12.0534      T=1.0      glass=SCHOTT:N-SF5
+surf 10      R=-35.4918      T=2.0
+surf 11      R=66.2192       T=2.5      glass=SCHOTT:N-BK7
+surf 12      R=-38.4174      T=35.743                         comment="back focus (zoom)"
+surf IMA
+
+# Multi-configuration: Wide (18 mm), Mid (35 mm), Tele (60 mm)
+config 3
+mc T3        3, 19.3801, 26.6376
+mc T6        44.357, 22.5901, 7.4504
+mc T12       35.743, 41.1298, 49.0121
+mc aperture  4.5, 6, 7.5
+mc field@2   8.531, 4.411, 2.577
+mc field@3   11.921, 6.196, 3.624
+
+# Bounded optimization variables & merit function
+var R1..R6 R8..R12
+var T3 in 3..60
+var T6 in 0.5..60
+var T12 in 5..60
+default spot centroid rings=3 arms=6
+op EFFL target=18 weight=20 config=1
+op EFFL target=35 weight=20 config=2
+op EFFL target=60 weight=20 config=3
+op TOTR target=100 weight=5
+
+# Confirmed hard acceptance gates vs. an AI-inferred provisional target
+spec efl target=18mm tol=1% config=1
+spec efl target=35mm tol=1% config=2
+spec efl target=60mm tol=1% config=3
+spec ttl max=100.5mm config=all
+spec spot_rms max=10um config=all
+spec mtf freq=50/mm min=0.3 config=all
+spec distortion max=3% config=all
+spec distortion max=1% config=1 status=inferred from=LENS#3

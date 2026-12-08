@@ -1,0 +1,19 @@
+# Aspheric singlet demonstrating evenasph, conic, pickup, and MATLAB-style let/EXPR
+title "Aspheric Singlet with Expressions"
+units mm
+aperture EPD 12
+field angle 0, 3, 6
+wave 0.5876*
+
+surf OBJ                     T=inf
+surf 1    stop   type=evenasph  R=28.5  k=-0.65  a4=-1.2e-6  a6=2.5e-10  T=5.0  glass=SCHOTT:N-BK7
+surf 2           R=pickup(1, scale=-1.8)  T=solve(marginal_height, 0)
+surf IMA
+
+var R1 k1 a4@1 a6@1
+
+# Vectorized expression over field coordinates
+let h = 0:0.5:1
+let avg_rms = mean(RSCE(ring=3, Hy=h))
+op EXPR expr="avg_rms" <= 0.005 weight=50
+op EFFL target=35 weight=10

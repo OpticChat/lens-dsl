@@ -1,0 +1,48 @@
+{
+  "name": "lens-dsl",
+  "displayName": ".lens Optical Design Language",
+  "description": "Syntax highlighting and language support for .lens sequential optical design files (Core v1.0)",
+  "version": "0.1.0",
+  "publisher": "opticchat",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpticChat/lens-dsl"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "lens",
+    "optics",
+    "optical design",
+    "dsl",
+    "lensbench"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "lens",
+        "aliases": [
+          "Lens DSL",
+          "lens",
+          ".lens"
+        ],
+        "extensions": [
+          ".lens"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "lens",
+        "scopeName": "source.lens",
+        "path": "./syntaxes/lens.tmLanguage.json"
+      }
+    ]
+  }
+}

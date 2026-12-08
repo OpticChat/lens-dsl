@@ -1,0 +1,116 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Lens DSL",
+  "scopeName": "source.lens",
+  "fileTypes": ["lens"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#statement-head" },
+    { "include": "#string" },
+    { "include": "#call" },
+    { "include": "#kwarg-key" },
+    { "include": "#surface-role" },
+    { "include": "#glass-ref" },
+    { "include": "#param-ref" },
+    { "include": "#range" },
+    { "include": "#number" },
+    { "include": "#comparison-op" },
+    { "include": "#surface-type" },
+    { "include": "#spec-status" },
+    { "include": "#operand" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.lens",
+      "match": "(?:^|(?<=[\\s,()=]))#.*$"
+    },
+    "statement-head": {
+      "patterns": [
+        {
+          "name": "keyword.control.statement.lens",
+          "match": "(?i)^\\s*(title|system|units|aperture|field|wave|catalogs|agf|ray_aim|semi_margin|apodization|afocal|environment|env|sensor|focus|param|surf|var|config|mc|tol|comp|op|let|default|table|ghost|spec)(?=\\s|$)"
+        },
+        {
+          "name": "entity.name.tag.extension.lens",
+          "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)(?=\\s|$)"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.lens",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.lens",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "call": {
+      "match": "\\b(solve|pickup|model|grin|circular|obscuration|rectangular|spider|interp|column|cell|nrows|mean|rms|max|min|sum|abs|sqrt|sin|cos|tan|atan|exp|log|log10|[A-Z]{4})(?=\\()",
+      "captures": {
+        "1": { "name": "entity.name.function.lens" }
+      }
+    },
+    "kwarg-key": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(=)(?!=)",
+      "captures": {
+        "1": { "name": "variable.parameter.lens" },
+        "2": { "name": "keyword.operator.assignment.lens" }
+      }
+    },
+    "surface-role": {
+      "name": "constant.language.surface-role.lens",
+      "match": "\\b(OBJ|STO|IMA|stop|MIRROR)\\b"
+    },
+    "glass-ref": {
+      "match": "\\b([A-Za-z][A-Za-z0-9_-]*)(:)([A-Za-z0-9_./+-]+)",
+      "captures": {
+        "1": { "name": "entity.name.namespace.glass-catalog.lens" },
+        "2": { "name": "punctuation.separator.colon.lens" },
+        "3": { "name": "entity.name.type.glass.lens" }
+      }
+    },
+    "param-ref": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(@)([0-9]+)\\b",
+      "captures": {
+        "1": { "name": "variable.other.param.lens" },
+        "2": { "name": "punctuation.separator.at.lens" },
+        "3": { "name": "constant.numeric.index.lens" }
+      }
+    },
+    "range": {
+      "match": "([A-Za-z0-9_±+\\-.µ%]+)(\\.\\.)([A-Za-z0-9_±+\\-.µ%]+)",
+      "captures": {
+        "1": { "name": "constant.numeric.range.lens" },
+        "2": { "name": "keyword.operator.range.lens" },
+        "3": { "name": "constant.numeric.range.lens" }
+      }
+    },
+    "number": {
+      "match": "(?<![A-Za-z0-9_])((?:±|\\+-)?(?:[+-]?(?:\\d+\\.\\d*|\\.\\d+|\\d+)(?:[eE][+-]?\\d+)?|[+-]?(?:inf|INF|infinity|INFINITY)))((?:[A-Za-zµ%]*/)?[A-Za-zµ%]+)?(\\*)?(?=[\\s,)=#]|$)",
+      "captures": {
+        "1": { "name": "constant.numeric.lens" },
+        "2": { "name": "keyword.other.unit.lens" },
+        "3": { "name": "keyword.operator.primary.lens" }
+      }
+    },
+    "comparison-op": {
+      "name": "keyword.operator.comparison.lens",
+      "match": "(<=|>=|==|<|>)"
+    },
+    "surface-type": {
+      "name": "support.type.surface.lens",
+      "match": "\\b(standard|evenasph|oddasph|toroidal|biconic|tilted|paraxial|grating|binary2|zernike|zernike_fringe|zernike_phase|zernike_fringe_phase|qbfs|qcon|xypoly|gridsag|cheby|metalens|coordbreak)\\b"
+    },
+    "spec-status": {
+      "name": "constant.language.status.lens",
+      "match": "\\b(confirmed|pending|inferred)\\b"
+    },
+    "operand": {
+      "name": "support.function.operand.lens",
+      "match": "\\b(EFFL|TOTR|RSCE|RSCH|RWCE|RWCH|RWCG|MTFA|MTFS|MTFT|DIST|DIMX|DISC|DISG|AXCL|LACL|ASTI|COMA|SPHA|FCUR|PETZ|STRH|OPDC|ZERN|WFNO|EPDI|ENPP|EXPD|EXPP|PIMH|PMAG|AMAG|POWR|INDX|MNCA|MNCG|MNCT|MNEA|MNEG|MNET|MXCA|MXCG|MXCT|MXEA|MXEG|MXET|CTGT|CTLT|CTVA|ETGT|ETLT|ETVA|CVGT|CVLT|CVVA|DMGT|DMLT|DMVA|TTGT|TTLT|TTVA|TTHI|TRAX|TRAY|TRAR|TRAC|REAX|REAY|REAR|REAA|REAB|REAC|RAGX|RAGY|RAGZ|RAID|RAED|RANG|PARA|PARB|PARX|PARY|CENX|CENY|VIGF|RELI|GHST|HYLD|EXPR|MAXX|MINN|CLRA|DSEN|SAOI|TFOS|TFOW|THDF|THDM|AFRD|AROC|ASLP|GMTA|GTCE|ISFN|MECA|MECS|MECT|MNAB|MNIN|MNSD|MXAB|MXIN|MXSD|OSCD|RGLA)\\b"
+    }
+  }
+}

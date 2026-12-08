@@ -1,0 +1,20 @@
+# Classic 6-element Double Gauss F/5
+title "Double Gauss F/5"
+units mm
+aperture FNO 5
+field angle 0, 10, 14
+wave F, d*, C
+
+surf OBJ                  T=inf
+surf 1       R=56.20238   T=8.75       glass=SCHOTT:N-SSK2
+surf 2       R=152.2858   T=0.5
+surf 3       R=37.68262   T=12.5       glass=SCHOTT:N-SK2
+surf 4                    T=3.8        glass=SCHOTT:F5
+surf 5       R=24.2313    T=16.369445
+surf 6 stop               T=13.747957                       comment="stop"
+surf 7       R=-28.37731  T=3.8        glass=SCHOTT:F5
+surf 8                    T=11         glass=SCHOTT:N-SK16
+surf 9       R=-37.92546  T=0.5
+surf 10      R=177.41176  T=7          glass=SCHOTT:N-SK16
+surf 11      R=-79.41143  T=61.487536
+surf IMA
