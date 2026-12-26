@@ -1,0 +1,150 @@
+==================
+Cooke Triplet core statements
+==================
+
+# Cooke Triplet
+title "Cooke Triplet"
+units mm
+aperture EPD 10
+field angle 0, 14, 20
+wave F, d*, C
+surf OBJ T=inf
+surf 1 R=22.01359 T=3.25896 glass=SCHOTT:N-SK16
+surf 4 stop R=20.29192 T=4.75041
+surf IMA
+var R1..R6 T6
+op EFFL target=50 weight=10
+spec efl target=50mm tol=1% status=inferred from=LENS#3
+
+---
+
+(source_file
+  (comment)
+  (statement
+    (core_statement
+      head: (keyword)
+      (string)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)
+      (number)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)
+      (number)
+      (number)
+      (number)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)
+      (word)
+      (word)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (surface_role)
+      (kwarg
+        key: (identifier)
+        value: (number))))
+  (statement
+    (core_statement
+      head: (keyword)
+      (number)
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (glass_ref))))
+  (statement
+    (core_statement
+      head: (keyword)
+      (number)
+      (surface_role)
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (number))))
+  (statement
+    (core_statement
+      head: (keyword)
+      (surface_role)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (range)
+      (word)))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (number))))
+  (statement
+    (core_statement
+      head: (keyword)
+      (word)
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (word))
+      (kwarg
+        key: (identifier)
+        value: (word)))))
+
+==================
+Solves, let expressions, and unknown vendor extensions
+==================
+
+surf 2 R=-51.68 T=solve(marginal_height, 0)
+let avg_spot = mean(RSCE(ring=3, Hy=0:0.5:1))
+x_custom_ext foo=bar
+
+---
+
+(source_file
+  (statement
+    (core_statement
+      head: (keyword)
+      (number)
+      (kwarg
+        key: (identifier)
+        value: (number))
+      (kwarg
+        key: (identifier)
+        value: (call
+          function: (identifier)
+          (word)
+          (number)))))
+  (statement
+    (let_statement
+      head: (keyword)
+      name: (identifier)
+      expression: (expression)))
+  (statement
+    (extension_statement
+      head: (extension_keyword)
+      (kwarg
+        key: (identifier)
+        value: (word)))))

@@ -1,0 +1,7 @@
+node_modules/
+*.vsix
+.DS_Store
+Thumbs.db
+grammar/tree-sitter-lens/build/
+grammar/tree-sitter-lens/src/
+grammar/tree-sitter-lens/target/

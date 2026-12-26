@@ -1,0 +1,26 @@
+{
+  "name": "tree-sitter-lens",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the .lens open optical design language",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpticChat/lens-dsl"
+  },
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "optics",
+    "lens",
+    "dsl"
+  ],
+  "tree-sitter": [
+    {
+      "scope": "source.lens",
+      "file-types": [
+        "lens"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

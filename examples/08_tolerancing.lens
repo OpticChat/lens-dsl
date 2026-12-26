@@ -1,0 +1,29 @@
+# Cooke Triplet with manufacturing tolerances and back-focus compensator
+title "Cooke Triplet — Tolerancing"
+units mm
+aperture EPD 10
+field angle 0, 14, 20
+wave F, d*, C
+
+surf OBJ  T=inf
+surf 1    R=22.01359    T=3.25896   glass=SCHOTT:N-SK16
+surf 2    R=-435.76044  T=6.00755
+surf 3    R=-22.21328   T=0.99997   glass=SCHOTT:F2
+surf 4    stop  R=20.29192  T=4.75041
+surf 5    R=79.6836     T=2.95208   glass=SCHOTT:N-SK16
+surf 6    R=-18.39533   T=42.20778
+surf IMA
+
+var R1..R6 T6
+default spot centroid rings=3 arms=6
+op EFFL target=50
+
+# Tolerance budget: radius fringes, thicknesses, refractive index, element decenter
+tol radius 1..6 ±2fr
+tol thick 1..5 ±0.02mm
+tol index 1, 3, 5 ±0.001
+tol decenter 1..2 ±0.03mm
+tol decenter 3..4 ±0.03mm
+tol decenter 5..6 ±0.03mm
+tol criterion rms_spot
+comp T6

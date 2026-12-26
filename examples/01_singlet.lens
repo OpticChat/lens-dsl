@@ -1,0 +1,16 @@
+# Single N-BK7 lens, F/5, back focus driven by a marginal-ray height solve
+title "Singlet"
+units mm
+aperture EPD 10
+field angle 0, 5
+wave F, d*, C
+
+surf OBJ         T=inf
+surf 1    stop   R=51.68    T=5      glass=SCHOTT:N-BK7
+surf 2           R=-51.68   T=solve(marginal_height, 0)
+surf IMA
+
+var R1 R2
+
+default spot centroid rings=3 arms=6
+op EFFL target=50 weight=10

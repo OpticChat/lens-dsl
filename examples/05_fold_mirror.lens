@@ -1,0 +1,15 @@
+# Singlet with a 45° flat fold mirror using coordinate breaks
+# Propagation reverses to -z after reflection, so post-mirror thickness is negative
+title "Singlet with Fold Mirror"
+units mm
+aperture EPD 10
+field angle 0, 3
+wave F, d*, C
+
+surf OBJ                     T=inf
+surf 1    stop   R=50        T=5      glass=SCHOTT:N-BK7
+surf 2           R=-50       T=30
+surf 3           type=coordbreak  tx=45  T=0
+surf 4                       T=0      glass=MIRROR   comment="fold mirror"
+surf 5           type=coordbreak  tx=45  T=-15
+surf IMA

@@ -1,0 +1,42 @@
+name: Validate Spec, Schemas & Grammars
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON files & core vocabulary
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+
+          json_files = [
+              "schemas/core-vocabulary.json",
+              "grammar/tree-sitter-lens/package.json",
+              "editors/vscode/package.json",
+              "editors/vscode/language-configuration.json",
+              "editors/vscode/syntaxes/lens.tmLanguage.json",
+          ]
+          for p in json_files:
+              data = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+              print(f"OK JSON: {p}")
+
+          vocab = json.loads(pathlib.Path("schemas/core-vocabulary.json").read_text(encoding="utf-8"))
+          assert len(vocab["statements"]) == 27, f"Expected 27 core statements, got {len(vocab['statements'])}"
+          assert len(vocab["surface_types"]) == 20
+          assert len(vocab["solve_kinds"]) == 11
+          assert len(vocab["operands"]) >= 100
+
+          examples = sorted(pathlib.Path("examples").glob("*.lens"))
+          assert len(examples) >= 9, f"Expected >=9 examples, got {len(examples)}"
+          for ex in examples:
+              text = ex.read_text(encoding="utf-8")
+              assert "surf OBJ" in text and "surf IMA" in text, f"{ex} missing OBJ/IMA"
+              print(f"OK Example: {ex}")
+          EOF

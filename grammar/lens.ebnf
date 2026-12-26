@@ -1,0 +1,92 @@
+(* ========================================================================== *)
+(* .lens Core Language Grammar — EBNF (ISO/IEC 14977 style)                   *)
+(* Version: 1.0-draft                                                         *)
+(* License: Apache-2.0                                                        *)
+(* ========================================================================== *)
+
+document        = { line, newline }, [ line ] ;
+
+line            = [ ws ], [ statement ], [ ws ], [ comment ] ;
+
+statement       = let_statement
+                | generic_statement ;
+
+(* `let` statements carry a MATLAB-style expression verbatim after `=`        *)
+let_statement   = let_kw, ws1, identifier, [ ws ], "=", [ ws ], expr_raw ;
+let_kw          = ( "l" | "L" ), ( "e" | "E" ), ( "t" | "T" ) ;
+expr_raw        = { expr_char } ; (* everything up to unquoted '#' or EOL     *)
+
+(* All other statements share the uniform line-statement form:                *)
+(*   head  positional_arg...  key=value...                                    *)
+generic_statement
+                = head, { sep, item } ;
+
+head            = bare_word ;
+
+item            = kwarg
+                | value ;
+
+kwarg           = identifier, "=", value ;
+
+value           = string
+                | tuple
+                | comparison_op
+                | call
+                | range
+                | number
+                | starred_word
+                | bare_word ;
+
+(* Function-like call: name immediately followed by '(' with NO whitespace    *)
+call            = bare_word, "(", [ ws ], [ call_items ], [ ws ], ")" ;
+call_items      = item, { item_sep, item } ;
+
+(* Tuple: '(' preceded by whitespace or line start; no kwargs allowed inside  *)
+tuple           = "(", [ ws ], [ tuple_items ], [ ws ], ")" ;
+tuple_items     = value, { item_sep, value } ;
+
+(* Range: lo..hi with no whitespace around '..'                               *)
+range           = range_atom, "..", range_atom ;
+range_atom      = number | bare_word ;
+
+(* Comparison operators used in merit operands and specs                      *)
+comparison_op   = "<=" | ">=" | "==" | "<" | ">" ;
+
+(* Numbers: optional ±/+- tolerance prefix, signed mantissa, optional         *)
+(* exponent, optional physical unit suffix, optional '*' primary marker       *)
+number          = [ pm_prefix ], ( float_lit | inf_lit ), [ unit_suffix ], [ "*" ] ;
+pm_prefix       = "±" | "+-" ;
+float_lit       = [ "+" | "-" ],
+                  ( digits, [ ".", [ digits ] ] | ".", digits ),
+                  [ ( "e" | "E" ), [ "+" | "-" ], digits ] ;
+inf_lit         = [ "+" | "-" ], ( "inf" | "INF" | "infinity" | "INFINITY" ) ;
+unit_suffix     = [ { unit_char }, "/" ], unit_char, { unit_char } ;
+unit_char       = ascii_letter | "µ" | "%" ;
+
+(* Double-quoted string with backslash escapes                                *)
+string          = '"', { str_char }, '"' ;
+str_char        = ( "\\" , any_char ) | ( any_char - ( '"' | newline ) ) ;
+
+(* Words / Identifiers                                                        *)
+(* Note: '#' inside a word immediately followed by a digit (e.g. LENS#3)      *)
+(* belongs to the word rather than starting a comment.                        *)
+identifier      = ( ascii_letter | "_" ), { ascii_letter | digit | "_" } ;
+starred_word    = bare_word, "*" ;
+bare_word       = word_char, { word_char | ( "#", digit ) } ;
+word_char       = any_char - ( " " | "\t" | "\r" | "\n" | "," | "(" | ")" | "=" | '"' | "#" | "<" | ">" ) ;
+
+(* Comments & Separators                                                      *)
+comment         = "#", { any_char - newline } ;
+sep             = ws1 | ( [ ws ], ",", [ ws ] ) ;
+item_sep        = sep ;
+ws              = { " " | "\t" | "\r" } ;
+ws1             = ( " " | "\t" | "\r" ), { " " | "\t" | "\r" } ;
+newline         = [ "\r" ], "\n" ;
+digits          = digit, { digit } ;
+digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+ascii_letter    = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J"
+                | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T"
+                | "U" | "V" | "W" | "X" | "Y" | "Z"
+                | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+                | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+                | "u" | "v" | "w" | "x" | "y" | "z" ;

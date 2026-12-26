@@ -1,0 +1,29 @@
+# Wide-angle 100° full-field F/4 lens with real ray aiming
+title "Wide Angle 100deg F/4"
+units mm
+aperture FNO 4
+field angle 0, 35, 50
+wave F, d*, C
+ray_aim real
+
+surf OBJ                   T=inf
+surf 1       R=203.47178   T=6.35      glass=SCHOTT:N-SK4
+surf 2       R=30.11424    T=24.41702
+surf 3       R=42.53738    T=9.08812   glass=SCHOTT:SF1
+surf 4       R=-190.89878  T=5.42544   glass=SCHOTT:N-SK4
+surf 5       R=23.90394    T=10.53084
+surf 6       R=-44.92752   T=8.46582   glass=SCHOTT:SF1
+surf 7       R=-39.44874   T=9.81202   glass=SCHOTT:N-SK4
+surf 8       R=-56.59374   T=24.99868
+surf 9 stop                T=2.54                          comment="stop"
+surf 10      R=347.47962   T=3.556     glass=SCHOTT:N-SK4
+surf 11      R=-87.06866   T=1.5367
+surf 12      R=508.65278   T=8.46328   glass=SCHOTT:N-SK4
+surf 13      R=-23.51532   T=11.10996  glass=SCHOTT:SF1
+surf 14      R=-81.87182   T=6.80466
+surf 15      R=263.77138   T=3.556     glass=SCHOTT:SF1
+surf 16      R=61.65088    T=6.62686   glass=SCHOTT:N-SK4
+surf 17      R=-98.62312   T=0.381
+surf 18      R=85.471      T=8.04418   glass=SCHOTT:N-SK4
+surf 19      R=-374.76938  T=39.63416
+surf IMA
